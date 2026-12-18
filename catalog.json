@@ -16,8 +16,8 @@
   "recipes": [
     {
       "slug": "canvas-confetti",
-      "title": "Canvas confetti burst (vanilla, no npm)",
-      "tags": ["animation", "canvas", "celebration", "vanilla-js"],
+      "title": "Confetti celebrations with canvas-confetti (v1.9.4)",
+      "tags": ["animation", "confetti", "celebration", "canvas-confetti", "party-js"],
       "difficulty": "medium",
       "trust": "verified",
       "repoPath": "recipes/canvas-confetti.md",
