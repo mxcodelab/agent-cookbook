@@ -1,0 +1,10 @@
+{
+  "name": "agent-cookbook",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

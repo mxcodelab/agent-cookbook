@@ -2,8 +2,8 @@
 name: github-cli-multi-account
 description: >-
   Switch GitHub CLI active user before git push or gh when the repo remote
-  uses a different account (e.g. MrPpant vs mxcodelab). Use on credential errors,
-  "Repository not found", or password prompts for HTTPS remotes.
+  uses a different account (e.g. MrPpant vs mxcodelab). Use when push fails or Git
+  asks for a password — do not enter a password; switch gh user instead.
 ---
 
 # GitHub CLI — switch active account
@@ -12,7 +12,8 @@ Play maintains multiple GitHub accounts on one machine (`mxcodelab`, `MrPpant`, 
 
 ## When to apply
 
-- `git push` → `could not read Password` or `/dev/tty` credential errors
+- **Git asks for a password** — wrong active account. **Do not type a password.** Run `gh auth switch` (below).
+- `git push` → `could not read Password` or `/dev/tty` credential errors — same fix: switch, not login
 - Remote URL embeds a user, e.g. `https://MrPpant@github.com/MrPpant/mxcodelab.git`
 - `gh repo view` works for `mxcodelab/*` but push to `MrPpant/*` fails (or reverse)
 

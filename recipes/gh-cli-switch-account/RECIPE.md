@@ -16,7 +16,8 @@ source_repo: "https://github.com/MrPpant/mxcodelab"
 ## Agent brief
 
 - Use when **`git push`** or **`gh`** fails due to the wrong GitHub identity, not missing network access.
-- Default fix: **`gh auth switch --user <login>`** then **`gh auth setup-git`** then retry push.
+- If Git **asks for a password**, stop — **do not enter one.** Switch `gh` user; auth is already on the machine.
+- Default fix: **`gh auth switch --user <login>`** → **`gh auth setup-git`** → retry push.
 - MX CodeLab lives on **`MrPpant/mxcodelab`**; Agent Cookbook on **`mxcodelab/agent-cookbook`**—active `gh` user must match the remote owner.
 - Do not patch remotes with tokens; do not change global git config without user approval.
 

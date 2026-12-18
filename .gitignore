@@ -1,2 +1,6 @@
 .DS_Store
 Thumbs.db
+
+# Generated at build / CI from edge/
+/_headers
+/_redirects
