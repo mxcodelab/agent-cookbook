@@ -4,3 +4,5 @@ Thumbs.db
 # Generated at build / CI from edge/
 /_headers
 /_redirects
+
+node_modules/

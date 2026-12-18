@@ -1,0 +1,22 @@
+name: Validate cookbook
+
+on:
+  workflow_call:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install validators
+        working-directory: .github/ci
+        run: npm ci
+
+      - name: Schema and recipe checks
+        run: node .github/ci/validate.mjs

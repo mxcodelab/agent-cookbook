@@ -1,2 +1,2 @@
 /raw/recipes/:slug/RECIPE.md  /recipes/:slug/RECIPE.md  200
-/raw/skills/:path*           /skills/:path*             200
+/raw/skills/*                /skills/:splat             200
