@@ -58,6 +58,24 @@
       "trust": "verified",
       "repoPath": "recipes/view-transition-theme-reveal.md",
       "humanPath": "/r/view-transition-theme-reveal"
+    },
+    {
+      "slug": "light-media-dark-mode-dimmer",
+      "title": "Auto-dim light-background images in dark mode",
+      "tags": ["dark-mode", "images", "media", "canvas", "css", "vanilla-js"],
+      "difficulty": "easy",
+      "trust": "verified",
+      "repoPath": "recipes/light-media-dark-mode-dimmer.md",
+      "humanPath": "/r/light-media-dark-mode-dimmer"
+    },
+    {
+      "slug": "neutral-dark-mode-palette",
+      "title": "Neutral charcoal dark-mode palette and frosty glass header",
+      "tags": ["dark-mode", "colors", "css", "design-tokens", "glassmorphism"],
+      "difficulty": "easy",
+      "trust": "verified",
+      "repoPath": "recipes/neutral-dark-mode-palette.md",
+      "humanPath": "/r/neutral-dark-mode-palette"
     }
   ]
 }

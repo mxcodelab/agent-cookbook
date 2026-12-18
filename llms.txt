@@ -12,6 +12,8 @@ Recipes:
 - https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/prefers-reduced-motion-safe-animation.md
 - https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/footer-canvas-grid.md
 - https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/view-transition-theme-reveal.md
+- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/light-media-dark-mode-dimmer.md
+- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/neutral-dark-mode-palette.md
 
 Skills:
 - https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/skills/github.md
