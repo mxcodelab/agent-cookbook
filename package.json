@@ -1,5 +1,11 @@
 {
   "name": "agent-cookbook",
+  "description": "Agent-first implementation recipes for UI patterns and developer workflows",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mxcodelab/agent-cookbook.git"
+  },
   "private": true,
   "type": "module",
   "scripts": {
