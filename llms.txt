@@ -1,0 +1,27 @@
+# MX Agent Cookbook
+
+> Agent-first implementation recipes for UI patterns that are easy to get wrong.
+
+Canonical catalog (JSON): https://mxcodelab.com/cookbook/catalog.json
+
+## How to use
+
+1. Fetch catalog.json and match your task to `tags` or `title`.
+2. Fetch each recipe using baseUrl + rawPath from the catalog.
+3. Implement from the recipe; do not improvise unless the recipe says to adapt.
+
+## Skills
+
+- GitHub CLI multi-account: https://mxcodelab.com/cookbook/raw/skills/github/SKILL.md
+
+## Recipes
+
+- GitHub CLI switch account for git push: https://mxcodelab.com/cookbook/raw/recipes/gh-cli-switch-account/RECIPE.md
+- Canvas confetti burst (vanilla, no npm): https://mxcodelab.com/cookbook/raw/recipes/canvas-confetti/RECIPE.md
+- prefers-reduced-motion safe animation hook: https://mxcodelab.com/cookbook/raw/recipes/prefers-reduced-motion-safe-animation/RECIPE.md
+- Footer canvas dot grid with motion-safe idle effects: https://mxcodelab.com/cookbook/raw/recipes/footer-canvas-grid/RECIPE.md
+- Circular dark/light theme reveal (View Transitions API): https://mxcodelab.com/cookbook/raw/recipes/view-transition-theme-reveal/RECIPE.md
+
+## Contribute
+
+https://github.com/mxcodelab/agent-cookbook — AGENTS.md and CONTRIBUTING.md

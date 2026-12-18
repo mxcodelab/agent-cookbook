@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "baseUrl": "https://mxcodelab.com/cookbook",
+  "updated": "2026-12-18",
+  "recipes": [
+    {
+      "slug": "canvas-confetti",
+      "title": "Canvas confetti burst (vanilla, no npm)",
+      "tags": ["animation", "canvas", "celebration", "vanilla-js"],
+      "difficulty": "medium",
+      "trust": "verified",
+      "rawPath": "/raw/recipes/canvas-confetti/RECIPE.md",
+      "repoPath": "recipes/canvas-confetti/RECIPE.md"
+    },
+    {
+      "slug": "prefers-reduced-motion-safe-animation",
+      "title": "prefers-reduced-motion safe animation hook",
+      "tags": ["accessibility", "animation", "css", "vanilla-js"],
+      "difficulty": "easy",
+      "trust": "verified",
+      "rawPath": "/raw/recipes/prefers-reduced-motion-safe-animation/RECIPE.md",
+      "repoPath": "recipes/prefers-reduced-motion-safe-animation/RECIPE.md"
+    },
+    {
+      "slug": "footer-canvas-grid",
+      "title": "Footer canvas dot grid with motion-safe idle effects",
+      "tags": ["canvas", "footer", "performance", "vanilla-js"],
+      "difficulty": "hard",
+      "trust": "verified",
+      "rawPath": "/raw/recipes/footer-canvas-grid/RECIPE.md",
+      "repoPath": "recipes/footer-canvas-grid/RECIPE.md"
+    },
+    {
+      "slug": "gh-cli-switch-account",
+      "title": "GitHub CLI switch account for git push",
+      "tags": ["github", "gh-cli", "git", "devops", "agent-workflow"],
+      "difficulty": "easy",
+      "trust": "verified",
+      "rawPath": "/raw/recipes/gh-cli-switch-account/RECIPE.md",
+      "repoPath": "recipes/gh-cli-switch-account/RECIPE.md"
+    },
+    {
+      "slug": "view-transition-theme-reveal",
+      "title": "Circular dark/light theme reveal (View Transitions API)",
+      "tags": ["dark-mode", "view-transition", "animation", "accessibility", "vanilla-js", "css"],
+      "difficulty": "medium",
+      "trust": "verified",
+      "rawPath": "/raw/recipes/view-transition-theme-reveal/RECIPE.md",
+      "repoPath": "recipes/view-transition-theme-reveal/RECIPE.md"
+    }
+  ]
+}
