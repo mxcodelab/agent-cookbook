@@ -1,8 +1,11 @@
 .DS_Store
 Thumbs.db
 
-# Generated at build / CI from edge/
+# Generated at build / CI
 /_headers
 /_redirects
+/index.html
+/r/
+/s/
 
 node_modules/

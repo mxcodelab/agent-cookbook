@@ -1,7 +1,18 @@
 {
-  "version": 2,
-  "baseUrl": "https://mxcodelab.com/cookbook",
+  "version": 3,
+  "agentBaseUrl": "https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main",
+  "humanBaseUrl": "https://mxcodelab.com/cookbook",
   "updated": "2026-12-18",
+  "skills": [
+    {
+      "slug": "github",
+      "title": "GitHub CLI — switch active account",
+      "tags": ["github", "gh-cli", "git", "agent-workflow"],
+      "trust": "verified",
+      "repoPath": "skills/github.md",
+      "humanPath": "/s/github"
+    }
+  ],
   "recipes": [
     {
       "slug": "canvas-confetti",
@@ -9,8 +20,8 @@
       "tags": ["animation", "canvas", "celebration", "vanilla-js"],
       "difficulty": "medium",
       "trust": "verified",
-      "rawPath": "/raw/recipes/canvas-confetti.md",
-      "repoPath": "recipes/canvas-confetti.md"
+      "repoPath": "recipes/canvas-confetti.md",
+      "humanPath": "/r/canvas-confetti"
     },
     {
       "slug": "prefers-reduced-motion-safe-animation",
@@ -18,8 +29,8 @@
       "tags": ["accessibility", "animation", "css", "vanilla-js"],
       "difficulty": "easy",
       "trust": "verified",
-      "rawPath": "/raw/recipes/prefers-reduced-motion-safe-animation.md",
-      "repoPath": "recipes/prefers-reduced-motion-safe-animation.md"
+      "repoPath": "recipes/prefers-reduced-motion-safe-animation.md",
+      "humanPath": "/r/prefers-reduced-motion-safe-animation"
     },
     {
       "slug": "footer-canvas-grid",
@@ -27,8 +38,8 @@
       "tags": ["canvas", "footer", "performance", "vanilla-js"],
       "difficulty": "hard",
       "trust": "verified",
-      "rawPath": "/raw/recipes/footer-canvas-grid.md",
-      "repoPath": "recipes/footer-canvas-grid.md"
+      "repoPath": "recipes/footer-canvas-grid.md",
+      "humanPath": "/r/footer-canvas-grid"
     },
     {
       "slug": "gh-cli-switch-account",
@@ -36,8 +47,8 @@
       "tags": ["github", "gh-cli", "git", "devops", "agent-workflow"],
       "difficulty": "easy",
       "trust": "verified",
-      "rawPath": "/raw/recipes/gh-cli-switch-account.md",
-      "repoPath": "recipes/gh-cli-switch-account.md"
+      "repoPath": "recipes/gh-cli-switch-account.md",
+      "humanPath": "/r/gh-cli-switch-account"
     },
     {
       "slug": "view-transition-theme-reveal",
@@ -45,8 +56,8 @@
       "tags": ["dark-mode", "view-transition", "animation", "accessibility", "vanilla-js", "css"],
       "difficulty": "medium",
       "trust": "verified",
-      "rawPath": "/raw/recipes/view-transition-theme-reveal.md",
-      "repoPath": "recipes/view-transition-theme-reveal.md"
+      "repoPath": "recipes/view-transition-theme-reveal.md",
+      "humanPath": "/r/view-transition-theme-reveal"
     }
   ]
 }

@@ -1,10 +1,11 @@
 # MX Agent Cookbook
 
-Agent-first recipes and skills. Start with [AGENTS.md](AGENTS.md).
+| Audience | Where |
+| --- | --- |
+| **Agents** | [AGENTS.md](AGENTS.md) → GitHub `raw` URLs (`catalog.json` on `main`) |
+| **Humans** | [mxcodelab.com/cookbook](https://mxcodelab.com/cookbook/) |
 
 ```
-catalog.json   llms.txt
-recipes/*.md   skills/*.md
+catalog.json  llms.txt  template.md
+recipes/*.md  skills/*.md
 ```
-
-Live: `https://mxcodelab.com/cookbook/catalog.json`

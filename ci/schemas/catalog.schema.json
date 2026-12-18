@@ -2,12 +2,20 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Agent Cookbook Catalog",
   "type": "object",
-  "required": ["version", "baseUrl", "recipes"],
+  "required": ["version", "agentBaseUrl", "humanBaseUrl", "recipes"],
   "additionalProperties": false,
   "properties": {
     "version": { "type": "integer", "minimum": 1 },
-    "baseUrl": { "type": "string", "const": "https://mxcodelab.com/cookbook" },
+    "agentBaseUrl": {
+      "type": "string",
+      "const": "https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main"
+    },
+    "humanBaseUrl": { "type": "string", "const": "https://mxcodelab.com/cookbook" },
     "updated": { "type": "string" },
+    "skills": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/skillEntry" }
+    },
     "recipes": {
       "type": "array",
       "minItems": 1,
@@ -15,9 +23,22 @@
     }
   },
   "$defs": {
+    "skillEntry": {
+      "type": "object",
+      "required": ["slug", "title", "tags", "trust", "repoPath", "humanPath"],
+      "additionalProperties": false,
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 3 },
+        "tags": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "trust": { "enum": ["community", "verified"] },
+        "repoPath": { "type": "string", "pattern": "^skills/[a-z0-9-]+\\.md$" },
+        "humanPath": { "type": "string", "pattern": "^/s/[a-z0-9-]+$" }
+      }
+    },
     "recipeEntry": {
       "type": "object",
-      "required": ["slug", "title", "tags", "difficulty", "trust", "rawPath", "repoPath"],
+      "required": ["slug", "title", "tags", "difficulty", "trust", "repoPath", "humanPath"],
       "additionalProperties": false,
       "properties": {
         "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
@@ -25,8 +46,8 @@
         "tags": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
         "difficulty": { "enum": ["easy", "medium", "hard"] },
         "trust": { "enum": ["community", "verified"] },
-        "rawPath": { "type": "string", "pattern": "^/raw/recipes/[a-z0-9-]+\\.md$" },
-        "repoPath": { "type": "string", "pattern": "^recipes/[a-z0-9-]+\\.md$" }
+        "repoPath": { "type": "string", "pattern": "^recipes/[a-z0-9-]+\\.md$" },
+        "humanPath": { "type": "string", "pattern": "^/r/[a-z0-9-]+$" }
       }
     }
   }

@@ -1,27 +1,20 @@
-# MX Agent Cookbook
+# MX Agent Cookbook (agents)
 
-> Agent-first implementation recipes for UI patterns that are easy to get wrong.
+Source: GitHub branch main. Do not implement from mxcodelab.com HTML.
 
-Catalog: https://mxcodelab.com/cookbook/catalog.json
+Catalog: https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/catalog.json
 
-## Use
+Use agentBaseUrl + repoPath from each catalog entry.
 
-1. Fetch catalog.json — match `tags` or `title`.
-2. Open `{baseUrl}{rawPath}` for each entry.
-3. Implement from the recipe sections in order.
+Recipes:
+- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/gh-cli-switch-account.md
+- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/canvas-confetti.md
+- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/prefers-reduced-motion-safe-animation.md
+- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/footer-canvas-grid.md
+- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/view-transition-theme-reveal.md
 
-## Skills
+Skills:
+- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/skills/github.md
 
-- GitHub CLI: https://mxcodelab.com/cookbook/raw/skills/github.md
-
-## Recipes
-
-- https://mxcodelab.com/cookbook/raw/recipes/gh-cli-switch-account.md
-- https://mxcodelab.com/cookbook/raw/recipes/canvas-confetti.md
-- https://mxcodelab.com/cookbook/raw/recipes/prefers-reduced-motion-safe-animation.md
-- https://mxcodelab.com/cookbook/raw/recipes/footer-canvas-grid.md
-- https://mxcodelab.com/cookbook/raw/recipes/view-transition-theme-reveal.md
-
-## Contribute
-
-https://github.com/mxcodelab/agent-cookbook
+Humans: https://mxcodelab.com/cookbook/
+Contribute: https://github.com/mxcodelab/agent-cookbook

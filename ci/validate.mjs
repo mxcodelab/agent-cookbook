@@ -32,7 +32,8 @@ const MAINTAINERS = new Set(
     .filter(Boolean)
 );
 
-const CANONICAL_BASE = 'https://mxcodelab.com/cookbook';
+const AGENT_BASE = 'https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main';
+const HUMAN_BASE = 'https://mxcodelab.com/cookbook';
 
 function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(CI, rel), 'utf8'));
@@ -95,9 +96,24 @@ function validateSchemas(catalog, frontmatterList) {
   }
 }
 
-function syncCatalogWithDisk(catalog, recipesOnDisk) {
-  if (catalog.baseUrl !== CANONICAL_BASE) {
-    throw new Error(`catalog.baseUrl must be ${CANONICAL_BASE}`);
+function listSkillFiles() {
+  const dir = path.join(ROOT, 'skills');
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isFile() && d.name.endsWith('.md'))
+    .map((d) => ({
+      slug: d.name.replace(/\.md$/, ''),
+      file: path.join(dir, d.name)
+    }));
+}
+
+function syncCatalogWithDisk(catalog, recipesOnDisk, skillsOnDisk) {
+  if (catalog.agentBaseUrl !== AGENT_BASE) {
+    throw new Error(`agentBaseUrl must be ${AGENT_BASE}`);
+  }
+  if (catalog.humanBaseUrl !== HUMAN_BASE) {
+    throw new Error(`humanBaseUrl must be ${HUMAN_BASE}`);
   }
 
   const bySlugDisk = new Map(recipesOnDisk.map((r) => [r.slug, r]));
@@ -113,15 +129,33 @@ function syncCatalogWithDisk(catalog, recipesOnDisk) {
     if (!bySlugDisk.has(entry.slug)) {
       throw new Error(`catalog.json lists ${entry.slug} but recipes/${entry.slug}.md is missing`);
     }
-    const expectedRaw = `/raw/recipes/${entry.slug}.md`;
     const expectedRepo = `recipes/${entry.slug}.md`;
-    if (entry.rawPath !== expectedRaw || entry.repoPath !== expectedRepo) {
+    const expectedHuman = `/r/${entry.slug}`;
+    if (entry.repoPath !== expectedRepo || entry.humanPath !== expectedHuman) {
       throw new Error(`catalog paths mismatch for ${entry.slug}`);
     }
   }
 
   if (bySlugDisk.size !== bySlugCatalog.size) {
     throw new Error('catalog.json recipe count does not match recipes/*.md');
+  }
+
+  const skillsCatalog = catalog.skills || [];
+  const bySkillDisk = new Map(skillsOnDisk.map((s) => [s.slug, s]));
+  for (const s of skillsOnDisk) {
+    if (!skillsCatalog.find((x) => x.slug === s.slug)) {
+      throw new Error(`skills/${s.slug}.md exists but catalog.json has no skills entry`);
+    }
+  }
+  for (const entry of skillsCatalog) {
+    if (!bySkillDisk.has(entry.slug)) {
+      throw new Error(`catalog skills lists ${entry.slug} but file missing`);
+    }
+    const expectedRepo = `skills/${entry.slug}.md`;
+    const expectedHuman = `/s/${entry.slug}`;
+    if (entry.repoPath !== expectedRepo || entry.humanPath !== expectedHuman) {
+      throw new Error(`catalog skill paths mismatch for ${entry.slug}`);
+    }
   }
 }
 
@@ -160,6 +194,7 @@ function validateRecipeBodies(recipesOnDisk) {
 
 const catalog = readCookbookJson('catalog.json');
 const recipesOnDisk = listRecipeFiles();
+const skillsOnDisk = listSkillFiles();
 const frontmatterList = [];
 
 for (const { slug, file } of recipesOnDisk) {
@@ -170,7 +205,7 @@ for (const { slug, file } of recipesOnDisk) {
 }
 
 validateSchemas(catalog, frontmatterList);
-syncCatalogWithDisk(catalog, recipesOnDisk);
+syncCatalogWithDisk(catalog, recipesOnDisk, skillsOnDisk);
 validateRecipeBodies(recipesOnDisk);
 
 console.log(`OK: ${recipesOnDisk.length} recipe(s), catalog v${catalog.version}`);
