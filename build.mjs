@@ -1,17 +1,37 @@
 #!/usr/bin/env node
-/**
- * Cloudflare Pages build: copy edge routing files into the publish root.
- * Learning content stays in repo root; edge/ is not for human reading.
- */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const edge = path.join(root, 'edge');
 
-for (const file of ['_headers', '_redirects']) {
-  fs.copyFileSync(path.join(edge, file), path.join(root, file));
-}
+const HEADERS = `/raw/*
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300, s-maxage=3600
 
-console.log('Edge files ready for Pages deploy.');
+/recipes/*
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300, s-maxage=3600
+
+/skills/*
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300, s-maxage=3600
+
+/catalog.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300, s-maxage=3600
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300, s-maxage=3600
+`;
+
+const REDIRECTS = `/raw/recipes/*                /recipes/:splat             200
+/raw/skills/*                 /skills/:splat              200
+/raw/recipes/:slug/RECIPE.md  /recipes/:slug.md           200
+/raw/skills/:topic/SKILL.md   /skills/:topic.md            200
+`;
+
+fs.writeFileSync(path.join(root, '_headers'), HEADERS);
+fs.writeFileSync(path.join(root, '_redirects'), REDIRECTS);
+console.log('Pages edge files written.');

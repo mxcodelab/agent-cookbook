@@ -15,8 +15,8 @@ jobs:
           node-version: '20'
 
       - name: Install validators
-        working-directory: .github/ci
+        working-directory: ci
         run: npm ci
 
       - name: Schema and recipe checks
-        run: node .github/ci/validate.mjs
+        run: node ci/validate.mjs

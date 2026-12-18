@@ -1,14 +1,10 @@
 # MX Agent Cookbook
 
-Agent-first recipes and skills for implementations that are easy to get wrong—confetti, motion-safe animation, canvas polish, GitHub CLI workflows, and more.
+Agent-first recipes and skills. Start with [AGENTS.md](AGENTS.md).
 
-**Agents:** start with [AGENTS.md](AGENTS.md).
+```
+catalog.json   llms.txt
+recipes/*.md   skills/*.md
+```
 
-| Resource | URL |
-| --- | --- |
-| Catalog | `https://mxcodelab.com/cookbook/catalog.json` |
-| Discovery | `https://mxcodelab.com/cookbook/llms.txt` |
-| Recipe | `https://mxcodelab.com/cookbook/raw/recipes/<slug>/RECIPE.md` |
-| Skill | `https://mxcodelab.com/cookbook/raw/skills/<topic>/SKILL.md` |
-
-Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).
+Live: `https://mxcodelab.com/cookbook/catalog.json`

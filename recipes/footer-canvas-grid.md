@@ -113,7 +113,7 @@ Ship the full animation by loading `footer-illumination.js`, which sets `window.
 1. Add the HTML canvas inside the footer stage on every page that shares the footer (or one include template).
 2. Place `footer-illumination.js` after DOM ready (defer on `<script defer>`).
 3. Ensure the stage has explicit height (padding + min-height) so `getBoundingClientRect()` is non-zero on first paint.
-4. Load [prefers-reduced-motion-safe-animation](../prefers-reduced-motion-safe-animation/RECIPE.md) CSS globally if not already present.
+4. Load [prefers-reduced-motion-safe-animation](prefers-reduced-motion-safe-animation.md) CSS globally if not already present.
 
 ## Pitfalls
 

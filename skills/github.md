@@ -59,4 +59,4 @@ Active account shows `Active account: true`.
 
 For pitfalls and verification, fetch:
 
-`https://mxcodelab.com/cookbook/raw/recipes/gh-cli-switch-account/RECIPE.md`
+`https://mxcodelab.com/cookbook/raw/recipes/gh-cli-switch-account.md`
