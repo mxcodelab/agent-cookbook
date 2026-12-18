@@ -58,6 +58,17 @@ ul.toc li { margin: 12px 0; }
   font-size: 0.8rem;
   margin-right: 8px;
 }
+.btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0f1117;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn:hover { filter: brightness(1.08); }
 `;
 
 function shell({ title, body, nav = '', homeHref = 'index.html' }) {
@@ -128,6 +139,15 @@ function buildIndex() {
   fs.writeFileSync(path.join(root, 'index.html'), shell({ title: 'Cookbook', body }));
 }
 
+function buildNotFound() {
+  const body = `
+    <section class="card">
+      <p class="lede">That page isn’t in the cookbook. Reloading won’t help — pick a recipe from the index instead.</p>
+      <p><a class="btn" href="/cookbook/">Return home</a></p>
+    </section>`;
+  fs.writeFileSync(path.join(root, '404.html'), shell({ title: 'Not found', body, homeHref: '/cookbook/' }));
+}
+
 function buildHumanPages() {
   for (const r of catalog.recipes) {
     const md = fs.readFileSync(path.join(root, r.repoPath), 'utf8');
@@ -145,6 +165,9 @@ const HEADERS = `/*
   Cache-Control: public, max-age=300, s-maxage=3600
 
 /index.html
+  Content-Type: text/html; charset=utf-8
+
+/404.html
   Content-Type: text/html; charset=utf-8
 
 /r/*.html
@@ -168,6 +191,7 @@ fs.writeFileSync(path.join(root, '_headers'), HEADERS);
 fs.writeFileSync(path.join(root, '_redirects'), REDIRECTS);
 
 buildIndex();
+buildNotFound();
 buildHumanPages();
 
 console.log('Human site + edge files built.');
