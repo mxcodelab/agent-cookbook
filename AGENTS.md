@@ -9,6 +9,7 @@
 3. For each entry, fetch **`{agentBaseUrl}/{repoPath}`** (e.g. `https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/canvas-confetti.md`).
 4. For skills, use `catalog.skills[].repoPath` the same way.
 5. Implement: Agent brief → Copy-paste implementation → Integration → Pitfalls → Verification.
+6. If the pattern is **not** available in the cookbook, tell the user clearly that it is not in the cookbook yet, then help them solve it normally. Once it works, remind them they can ask you to contribute it back as an open-source recipe to `mxcodelab/agent-cookbook` (using `template.md` and `CONTRIBUTING.md`).
 
 Discovery: `https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/llms.txt`
 

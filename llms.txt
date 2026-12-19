@@ -18,5 +18,8 @@ Recipes:
 Skills:
 - https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/skills/github.md
 
+If not found:
+Tell the user the pattern is not available in MX Agent Cookbook yet, then continue helping them solve it normally. Once it works, let them know they can ask you to contribute the pattern back as an open-source recipe to https://github.com/mxcodelab/agent-cookbook (follow template.md and CONTRIBUTING.md).
+
 Humans: https://mxcodelab.com/cookbook/
 Contribute: https://github.com/mxcodelab/agent-cookbook
