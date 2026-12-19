@@ -15,6 +15,7 @@
     "node": ">=20"
   },
   "devDependencies": {
+    "highlight.js": "^11.13.0",
     "marked": "^15.0.12"
   }
 }
