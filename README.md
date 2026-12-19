@@ -22,7 +22,18 @@
 
 ## Use with an AI agent
 
-Point your agent (or `AGENTS.md` / `CLAUDE.md`) to the raw GitHub catalog on `main`:
+When your agent is stuck or struggling to implement something cleanly, **just send it this URL**:
+
+```text
+https://mxcodelab.com/cookbook
+```
+
+The endpoint serves the browsable docs to humans and automatically returns [`llms.txt`](https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/llms.txt) to coding agents—so the agent can look up `catalog.json`, fetch the matching recipe markdown from GitHub, and implement it right away.
+
+If the pattern isn't in the cookbook yet, the agent is instructed to tell you, solve it normally, and remind you that you can ask it to contribute the working pattern back as an open-source recipe.
+
+<details>
+<summary>Manual / <code>AGENTS.md</code> integration</summary>
 
 ```text
 1. Fetch https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/catalog.json
@@ -30,7 +41,7 @@ Point your agent (or `AGENTS.md` / `CLAUDE.md`) to the raw GitHub catalog on `ma
 3. Fetch https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/{repoPath} and implement sections in order.
 ```
 
-Or drop the discovery file into your agent context: [`llms.txt`](https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/llms.txt).
+</details>
 
 ## Recipes
 
