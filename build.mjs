@@ -815,7 +815,7 @@ const UI_SCRIPT = `(function(){
 function buildSidebar(prefix, activePath) {
   const recipeLinks = catalog.recipes
     .map((r) => {
-      const href = `${prefix}${r.humanPath.slice(1)}.html`;
+      const href = `${prefix}${r.humanPath.slice(1)}`;
       const current = activePath === r.humanPath ? ' aria-current="page"' : '';
       return `<li><a class="nav-link" href="${href}"${current}>${r.title}</a></li>`;
     })
@@ -823,7 +823,7 @@ function buildSidebar(prefix, activePath) {
 
   const skillLinks = (catalog.skills || [])
     .map((s) => {
-      const href = `${prefix}${s.humanPath.slice(1)}.html`;
+      const href = `${prefix}${s.humanPath.slice(1)}`;
       const current = activePath === s.humanPath ? ' aria-current="page"' : '';
       return `<li><a class="nav-link" href="${href}"${current}>${s.title}</a></li>`;
     })
@@ -992,7 +992,7 @@ function buildIndex() {
       const extraCount = r.tags.length > 4 ? `<span class="tag-chip">+${r.tags.length - 4}</span>` : '';
       const verified = r.trust === 'verified' ? `<span class="badge badge--verified">${verifiedIcon}verified</span>` : '';
       return `<li class="card-item" data-difficulty="${escapeHtml(r.difficulty)}" data-search="${searchText}">
-        <a class="card-link" href="${r.humanPath.slice(1)}.html">
+        <a class="card-link" href="${r.humanPath.slice(1)}">
           <div class="card-badges">
             <span class="badge badge--${escapeHtml(r.difficulty)}">${escapeHtml(r.difficulty)}</span>
             ${verified}
@@ -1010,7 +1010,7 @@ function buildIndex() {
       const tagChips = (s.tags || []).slice(0, 4).map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join('');
       const verified = s.trust === 'verified' ? `<span class="badge badge--verified">${verifiedIcon}verified</span>` : '';
       return `<li class="card-item">
-        <a class="card-link" href="${s.humanPath.slice(1)}.html">
+        <a class="card-link" href="${s.humanPath.slice(1)}">
           <div class="card-badges">${verified}</div>
           <strong class="card-title">${escapeHtml(s.title)}</strong>
           ${tagChips ? `<div class="card-tags">${tagChips}</div>` : ''}
@@ -1108,9 +1108,7 @@ const HEADERS = `/*
   Content-Type: text/plain; charset=utf-8
 `;
 
-const REDIRECTS = `/r/:slug            /r/:slug.html 200
-/s/:name            /s/:name.html 200
-`;
+const REDIRECTS = ``;
 
 fs.writeFileSync(path.join(root, '_headers'), HEADERS);
 fs.writeFileSync(path.join(root, '_redirects'), REDIRECTS);
