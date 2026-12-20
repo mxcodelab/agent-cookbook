@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "agentBaseUrl": "https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main",
+  "agentBaseUrl": "https://mxcodelab.com/cookbook",
   "humanBaseUrl": "https://mxcodelab.com/cookbook",
   "updated": "2026-12-18",
   "skills": [

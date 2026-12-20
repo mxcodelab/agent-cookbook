@@ -11,8 +11,8 @@
 
 <p align="center">
   <a href="https://mxcodelab.com/cookbook/">Browse the Docs</a> ·
-  <a href="https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/catalog.json">catalog.json</a> ·
-  <a href="https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/llms.txt">llms.txt</a> ·
+  <a href="https://mxcodelab.com/cookbook/catalog.json">catalog.json</a> ·
+  <a href="https://mxcodelab.com/cookbook/llms.txt">llms.txt</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
@@ -28,7 +28,7 @@ When your agent is stuck or struggling to implement something cleanly, **just se
 https://mxcodelab.com/cookbook
 ```
 
-The endpoint serves the browsable docs to humans and automatically returns [`llms.txt`](https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/llms.txt) to coding agents—so the agent can look up `catalog.json`, fetch the matching recipe markdown from GitHub, and implement it right away.
+The endpoint serves the browsable docs to humans and returns [`llms.txt`](https://mxcodelab.com/cookbook/llms.txt) for requests that do not accept HTML. Agents can look up `catalog.json` and fetch the matching recipe Markdown from MX CodeLab.
 
 If the pattern isn't in the cookbook yet, the agent is instructed to tell you, solve it normally, and remind you that you can ask it to contribute the working pattern back as an open-source recipe.
 
@@ -36,9 +36,9 @@ If the pattern isn't in the cookbook yet, the agent is instructed to tell you, s
 <summary>Manual / <code>AGENTS.md</code> integration</summary>
 
 ```text
-1. Fetch https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/catalog.json
+1. Fetch https://mxcodelab.com/cookbook/catalog.json
 2. Match `tags` or `title` to your task.
-3. Fetch https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/{repoPath} and implement sections in order.
+3. Fetch https://mxcodelab.com/cookbook/{repoPath} and implement sections in order.
 ```
 
 </details>

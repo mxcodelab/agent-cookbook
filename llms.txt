@@ -1,22 +1,22 @@
 # MX Agent Cookbook (agents)
 
-Source: GitHub branch main. Do not implement from mxcodelab.com HTML.
+Source: published Markdown from GitHub main, served by MX CodeLab.
 
-Catalog: https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/catalog.json
+Catalog: https://mxcodelab.com/cookbook/catalog.json
 
 Use agentBaseUrl + repoPath from each catalog entry.
 
 Recipes:
-- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/gh-cli-switch-account.md
-- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/canvas-confetti.md
-- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/prefers-reduced-motion-safe-animation.md
-- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/footer-canvas-grid.md
-- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/view-transition-theme-reveal.md
-- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/light-media-dark-mode-dimmer.md
-- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/recipes/neutral-dark-mode-palette.md
+- https://mxcodelab.com/cookbook/recipes/canvas-confetti.md
+- https://mxcodelab.com/cookbook/recipes/prefers-reduced-motion-safe-animation.md
+- https://mxcodelab.com/cookbook/recipes/footer-canvas-grid.md
+- https://mxcodelab.com/cookbook/recipes/gh-cli-switch-account.md
+- https://mxcodelab.com/cookbook/recipes/view-transition-theme-reveal.md
+- https://mxcodelab.com/cookbook/recipes/light-media-dark-mode-dimmer.md
+- https://mxcodelab.com/cookbook/recipes/neutral-dark-mode-palette.md
 
 Skills:
-- https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main/skills/github.md
+- https://mxcodelab.com/cookbook/skills/github.md
 
 If not found:
 Tell the user the pattern is not available in MX Agent Cookbook yet, then continue helping them solve it normally. Once it works, let them know they can ask you to contribute the pattern back as an open-source recipe to https://github.com/mxcodelab/agent-cookbook (follow template.md and CONTRIBUTING.md).

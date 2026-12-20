@@ -1106,12 +1106,42 @@ const HEADERS = `/*
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+
+/recipes/*.md
+  Content-Type: text/plain; charset=utf-8
+
+/skills/*.md
+  Content-Type: text/plain; charset=utf-8
 `;
 
 const REDIRECTS = ``;
 
 fs.writeFileSync(path.join(root, '_headers'), HEADERS);
 fs.writeFileSync(path.join(root, '_redirects'), REDIRECTS);
+
+const publishedEntries = (entries) =>
+  entries.map((entry) => `- ${agentUrl(entry.repoPath)}`).join('\n');
+
+fs.writeFileSync(path.join(root, 'llms.txt'), `# MX Agent Cookbook (agents)
+
+Source: published Markdown from GitHub main, served by MX CodeLab.
+
+Catalog: ${agentUrl('catalog.json')}
+
+Use agentBaseUrl + repoPath from each catalog entry.
+
+Recipes:
+${publishedEntries(catalog.recipes)}
+
+Skills:
+${publishedEntries(catalog.skills || [])}
+
+If not found:
+Tell the user the pattern is not available in MX Agent Cookbook yet, then continue helping them solve it normally. Once it works, let them know they can ask you to contribute the pattern back as an open-source recipe to https://github.com/mxcodelab/agent-cookbook (follow template.md and CONTRIBUTING.md).
+
+Humans: ${catalog.humanBaseUrl}/
+Contribute: https://github.com/mxcodelab/agent-cookbook
+`);
 
 buildIndex();
 buildNotFound();
