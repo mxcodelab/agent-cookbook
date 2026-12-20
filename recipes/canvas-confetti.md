@@ -7,8 +7,7 @@ trust: verified
 stack: [javascript, canvas-confetti, party-js]
 min_deps: ["canvas-confetti@^1.9.4"]
 tested: ["Chrome 120+", "Android WebView (Capacitor 7)"]
-contributor: "play / @MrPpant"
-source_repo: "https://github.com/mxcodelab/wordC"
+contributor: "Agent Cookbook contributors"
 ---
 
 # Confetti celebrations with canvas-confetti (v1.9.4)
@@ -16,9 +15,9 @@ source_repo: "https://github.com/mxcodelab/wordC"
 ## Agent brief
 
 - Use when you need reward bursts, achievement stars, a 3-star result celebration, fireworks, or twin side cannons on web or in a Capacitor WebView.
-- Use the npm package `canvas-confetti@^1.9.4` (the version MX WordCoach ships in `src/logic/confetti.ts`) instead of hand-rolling canvas physics or copying an unversioned CDN snippet.
+- Use the npm package `canvas-confetti@^1.9.4` instead of hand-rolling canvas physics or copying an unversioned CDN snippet.
 - `canvas-confetti` covers rectangular paper, star and circle shapes. Add `party-js@^3.0.0` only when you also want twinkling sparkles or glossy 3D tumbling paper.
-- Defaults used by MX WordCoach: `zIndex: 1200` (above app modals), the six-colour reward palette, element-anchored origins clamped to the viewport, and `prefers-reduced-motion` skipped both in JS and via `disableForReducedMotion: true`.
+- Recommended defaults: `zIndex: 1200` (above app modals), the six-colour reward palette, element-anchored origins clamped to the viewport, and `prefers-reduced-motion` skipped both in JS and via `disableForReducedMotion: true`.
 - Multi-wave recipes return a cleanup callback: clear timers/intervals/RAF on unmount and call `confetti.reset()` when leaving a celebration screen.
 
 ## Copy-paste implementation
@@ -29,7 +28,7 @@ Install the primary dependency:
 npm install canvas-confetti@^1.9.4
 ```
 
-Save this as `src/logic/confetti.js` (or `.ts`). It mirrors MX WordCoach's celebration helpers built on `canvas-confetti` 1.9.x:
+Save this as `src/logic/confetti.js` (or `.ts`). A minimal celebration helper built on `canvas-confetti` 1.9.x:
 
 ```javascript
 import confetti from 'canvas-confetti'

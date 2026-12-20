@@ -7,7 +7,7 @@ description: >-
   the target repo (gh auth switch --user <login>), run gh auth setup-git, and
   retry non-interactively. Use on 401/403, "could not read Username/Password",
   "Repository not found", or when the remote owner differs from the active
-  gh account (e.g. MrPpant vs mxcodelab).
+  gh account.
 ---
 
 # GitHub CLI — switch active account (never enter a password)
@@ -20,8 +20,8 @@ description: >-
   - 401/403, `Authentication failed`, `Repository not found`
   - `could not read Username` / `could not read Password` / `/dev/tty` errors
   - Git or GitHub CLI asks for a password, token, or username
-  - Remote URL embeds a user, e.g. `https://MrPpant@github.com/MrPpant/mxcodelab.git`
-  - `gh repo view` works for `mxcodelab/*` but push to `MrPpant/*` fails (or reverse)
+  - Remote URL embeds a user, e.g. `https://<user>@github.com/<owner>/<repo>.git`
+  - `gh repo view` works for one owner but push to another owner fails (or reverse)
 - Proactively before pushing when the remote owner differs from the active `gh` account.
 
 ## Agent workflow (do this automatically)
@@ -46,7 +46,7 @@ Do not assume only the active account exists.
 
 ```bash
 gh auth status --json hosts
-# Fallback for older gh: gh auth status
+# Older gh fallback: gh auth status
 ```
 
 Each entry under `hosts["github.com"]` has `login`, `active`, and `state`. From the text output, read every `Logged in to github.com account <login>` line; the active one has `Active account: true`.
@@ -61,8 +61,8 @@ Parse `<owner>/<repo>` from `https://github.com/<owner>/<repo>.git` or `git@gith
 
 ### 3. Pick the account that can push
 
-1. If a configured login equals `<owner>` (e.g. remote `mxcodelab/...` → `mxcodelab`), prefer it.
-2. Otherwise — or if it lacks push access — test each configured account **without leaving it active**:
+1. If a configured login equals `<owner>`, prefer it.
+2. Otherwise — or if the owner login lacks push access — test each configured account **without leaving it active**:
 
 ```bash
 GH_TOKEN="$(gh auth token --hostname github.com --user "<login>")" \
@@ -87,13 +87,6 @@ If the retry fails, inspect the error before switching again:
 - Non-auth error (non-fast-forward, protected branch, hook, network) → stop; don't switch accounts blindly.
 - Auth error after every configured account was tried → report it; don't prompt.
 
-## Repo map (common)
-
-| Repository | Switch to |
-| --- | --- |
-| `MrPpant/mxcodelab` (MX CodeLab) | `MrPpant` |
-| `mxcodelab/agent-cookbook` | `mxcodelab` |
-
 ## Rules for agents
 
 - Never type or request a GitHub password/PAT in a prompt; never answer an auth prompt with a password.
@@ -103,8 +96,6 @@ If the retry fails, inspect the error before switching again:
 - Do not embed PATs in remote URLs or commit messages; do not change global `git config` credential overrides unless the user asks.
 - If a credential popup/dialog appears anyway, cancel it — never enter credentials into it.
 
-## Full recipe (catalog)
+## Full recipe
 
-For pitfalls and verification, fetch:
-
-`https://mxcodelab.com/cookbook/recipes/gh-cli-switch-account.md`
+See the companion `gh-cli-switch-account` recipe in the cookbook for pitfalls and verification.

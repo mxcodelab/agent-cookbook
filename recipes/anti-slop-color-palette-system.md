@@ -7,8 +7,7 @@ trust: community
 stack: [css]
 min_deps: []
 tested: ["Chrome", "Edge", "Firefox", "Safari"]
-contributor: "mxcodelab / @MrPpant"
-source_repo: "https://github.com/mxcodelab/wordC"
+contributor: "Agent Cookbook contributors"
 ---
 
 # Anti-slop color palette system with semantic tokens and paired dark mode

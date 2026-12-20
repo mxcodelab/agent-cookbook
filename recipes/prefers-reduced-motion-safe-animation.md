@@ -7,8 +7,7 @@ trust: verified
 stack: [vanilla-js, css]
 min_deps: []
 tested: ["Chrome 120", "Firefox 121", "Safari 17"]
-contributor: "play / @MrPpant"
-source_repo: ""
+contributor: "Agent Cookbook contributors"
 ---
 
 # prefers-reduced-motion safe animation hook
@@ -56,7 +55,7 @@ source_repo: ""
         mql.addListener(notify);
     }
 
-    global.MXMotion = {
+    global.MotionPreference = {
         prefersReducedMotion: read,
         onMotionPreferenceChange
     };
@@ -82,7 +81,7 @@ source_repo: ""
 2. In canvas or rAF modules:
 
 ```javascript
-const reduceMotion = window.MXMotion?.prefersReducedMotion?.() ?? false;
+const reduceMotion = window.MotionPreference?.prefersReducedMotion?.() ?? false;
 
 if (reduceMotion) {
   drawStaticFrame();
@@ -90,7 +89,7 @@ if (reduceMotion) {
   requestAnimationFrame(loop);
 }
 
-window.MXMotion?.onMotionPreferenceChange?.((reduced) => {
+window.MotionPreference?.onMotionPreferenceChange?.((reduced) => {
   if (reduced) stopLoop();
   else startLoop();
 });

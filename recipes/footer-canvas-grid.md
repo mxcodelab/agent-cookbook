@@ -7,8 +7,7 @@ trust: verified
 stack: [vanilla-js, css]
 min_deps: []
 tested: ["Chrome 120", "Safari 17"]
-contributor: "play / @MrPpant"
-source_repo: "https://github.com/MrPpant/mxcodelab"
+contributor: "Agent Cookbook contributors"
 ---
 
 # Footer canvas dot grid with motion-safe idle effects
@@ -24,7 +23,7 @@ source_repo: "https://github.com/MrPpant/mxcodelab"
 
 ## Copy-paste implementation
 
-Minimal mount pattern (extracted from MX CodeLab `footer-illumination.js`). For production parity, copy the full module from that file; this recipe shows the integration shell:
+Minimal mount pattern — an integration shell you can wire to your own full animation module:
 
 ```html
 <div class="site-footer__stage">
@@ -98,15 +97,15 @@ Minimal mount pattern (extracted from MX CodeLab `footer-illumination.js`). For 
       return;
     }
 
-    // Full animated effects: use MXFooterIllumination from footer-illumination.js
-    if (window.MXFooterIllumination?.boot) {
-      window.MXFooterIllumination.boot();
+    // Full animated effects: hand off to your full animation module
+    if (window.FooterIllumination?.boot) {
+      window.FooterIllumination.boot();
     }
   });
 })();
 ```
 
-Ship the full animation by loading `footer-illumination.js`, which sets `window.MXFooterIllumination = { boot }` and auto-boots on `DOMContentLoaded`.
+Ship the full animation from your own module, exposing a `window.FooterIllumination = { boot }` hook that auto-boots on `DOMContentLoaded`.
 
 ## Integration steps
 
@@ -121,7 +120,7 @@ Ship the full animation by loading `footer-illumination.js`, which sets `window.
 - **Too many canvases:** One canvas per footer; do not nest multiple `[data-footer-grid]` in one stage.
 - **Battery:** Without `IntersectionObserver`, off-screen footers still animate—always gate rAF.
 - **Color banding:** Gradient dots use semi-transparent fills; dark footers may need higher `BASE_ALPHA`.
-- **Copy-paste drift:** When forking from MX CodeLab, keep `GRID_GAP` / `BOX_SIZE` together; mismatched values look misaligned.
+- **Copy-paste drift:** When adapting the component, keep `GRID_GAP` / `BOX_SIZE` together; mismatched values look misaligned.
 
 ## Verification
 

@@ -7,8 +7,7 @@ trust: verified
 stack: [vanilla-js, css]
 min_deps: []
 tested: ["Chrome", "Edge", "Firefox", "Safari"]
-contributor: "mxcodelab / @MrPpant"
-source_repo: "https://github.com/MrPpant/mxcodelab"
+contributor: "Agent Cookbook contributors"
 ---
 
 # Auto-dim light-background images in dark mode
@@ -74,7 +73,7 @@ source_repo: "https://github.com/MrPpant/mxcodelab"
     }
   }
 
-  window.MXLightMediaDimmer = { boot: boot };
+  window.LightMediaDimmer = { boot: boot };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot, { once: true });
   } else {

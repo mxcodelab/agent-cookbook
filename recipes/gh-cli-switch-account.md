@@ -7,8 +7,7 @@ trust: verified
 stack: [shell]
 min_deps: ["GitHub CLI (gh)"]
 tested: ["Windows 11", "macOS", "Ubuntu"]
-contributor: "play / @MrPpant"
-source_repo: "https://github.com/MrPpant/mxcodelab"
+contributor: "Agent Cookbook contributors"
 ---
 
 # GitHub CLI switch account for git push
@@ -19,7 +18,7 @@ source_repo: "https://github.com/MrPpant/mxcodelab"
 - Run network commands non-interactively (`GIT_TERMINAL_PROMPT=0`, `GH_PROMPT_DISABLED=1`, `GCM_INTERACTIVE=never`) so a wrong account fails fast instead of prompting.
 - Use when **`git push` / `git fetch` / `gh`** fails with 401/403, `Authentication failed`, `Repository not found`, `could not read Username/Password`, or when the remote owner differs from the active `gh` account.
 - Default fix: **`gh auth switch --user <login>`** → **`gh auth setup-git`** → retry push once.
-- MX CodeLab lives on **`MrPpant/mxcodelab`**; Agent Cookbook on **`mxcodelab/agent-cookbook`** — active `gh` user must match the remote owner.
+- The active `gh` user must match the remote owner, or otherwise have push access to the repo.
 - Do not patch remotes with tokens; do not change global git config without user approval.
 
 ## Copy-paste implementation
@@ -34,8 +33,9 @@ export GCM_INTERACTIVE=never
 gh auth status --json hosts
 # Older gh fallback: gh auth status
 
-# 2. Read the target repo.
-owner_repo="mxcodelab/agent-cookbook"   # from: git remote get-url origin
+# 2. Derive owner/repo from the origin remote.
+url=$(git remote get-url origin)
+owner_repo=$(printf '%s\n' "$url" | sed -E 's#^https?://([^/@]+@)?github\.com/##; s#^git@github\.com:##; s#\.git$##')
 owner="${owner_repo%%/*}"
 
 # 3. Collect every configured login, then try the one matching the owner first.
@@ -57,18 +57,10 @@ gh auth setup-git --hostname github.com
 git push origin main
 ```
 
-Manual single-account switch (MX CodeLab example):
+Manual single-account switch:
 
 ```bash
-gh auth switch --hostname github.com --user MrPpant
-gh auth setup-git --hostname github.com
-git push origin main
-```
-
-For **mxcodelab** repos:
-
-```bash
-gh auth switch --hostname github.com --user mxcodelab
+gh auth switch --hostname github.com --user <login>
 gh auth setup-git --hostname github.com
 git push origin main
 ```
@@ -91,7 +83,7 @@ Windows PowerShell sets the same variables with `$env:NAME='value'`; for the per
 - **Interactive hangs:** Without `GIT_TERMINAL_PROMPT=0`, `GH_PROMPT_DISABLED=1`, and `GCM_INTERACTIVE=never`, Git/GCM can open a credential dialog or hang waiting for input.
 - **Only checking the active account:** `gh auth status` lists all accounts; test them before concluding access is missing.
 - **Wrong flag/order:** Use `gh auth switch --user <login>` (or `-u`); run `gh auth setup-git` so Git's credential helper follows `gh`.
-- **Embedded username in remote:** `https://MrPpant@github.com/...` forces that identity; switching `gh` + `setup-git` is still the right fix.
+- **Embedded username in remote:** `https://<user>@github.com/<owner>/<repo>.git` forces that identity; switching `gh` + `setup-git` is still the right fix.
 - **Repository not found:** Often means the active account lacks access; switching can fix it if the repo exists under another configured account.
 - **Agent sandboxes:** Non-interactive environments cannot complete a push without the `gh` credential helper; `setup-git` wires `!gh auth git-credential`.
 - **Pushing to main:** Some environments require explicit user approval to push protected branches — retry with approval, do not force-push.
@@ -101,4 +93,4 @@ Windows PowerShell sets the same variables with `$env:NAME='value'`; for the per
 1. `gh auth status` shows the intended user with **Active account: true**.
 2. The push/gh command exits 0 without any password or credential prompt.
 3. `git status` reports the branch up to date with `origin/<branch>`.
-4. Wrong-account test: with a different account active, the discovery step finds and switches to the account with push access (e.g. `mxcodelab` for `mxcodelab/agent-cookbook`, `MrPpant` for `MrPpant/mxcodelab`) without prompting.
+4. Wrong-account test: with a different account active, the discovery step finds and switches to the account with push access without prompting.

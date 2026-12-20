@@ -7,8 +7,7 @@ trust: verified
 stack: [vanilla-js, css]
 min_deps: []
 tested: ["Chrome 120", "Edge 120", "Safari 18"]
-contributor: "play / @MrPpant"
-source_repo: "https://github.com/MrPpant/mxcodelab"
+contributor: "Agent Cookbook contributors"
 ---
 
 # Circular dark/light theme reveal (View Transitions API)
@@ -65,7 +64,7 @@ function commitTheme(resolved) {
     root.removeAttribute('data-theme');
     root.style.colorScheme = 'light';
   }
-  // update meta[name="theme-color"] and dispatch mx:themechange as needed
+  // update meta[name="theme-color"] and dispatch a theme-change event as needed
 }
 ```
 
@@ -77,10 +76,10 @@ html.is-theme-revealing::view-transition-old(root) {
 }
 
 html.is-theme-revealing::view-transition-new(root) {
-  animation: mx-theme-reveal-circle 720ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: theme-reveal-circle 720ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
-@keyframes mx-theme-reveal-circle {
+@keyframes theme-reveal-circle {
   from {
     clip-path: circle(0% at 0% 100%);
   }
@@ -91,7 +90,7 @@ html.is-theme-revealing::view-transition-new(root) {
 }
 ```
 
-Parameters used in production (MX CodeLab):
+Parameters used in production:
 
 - Origin: **0% 100%** (bottom-left).
 - Radius: **0% → 150%** (overshoot avoids corner gaps).
@@ -103,7 +102,7 @@ Parameters used in production (MX CodeLab):
 2. Call `startViewTransition` only from `toggleTheme` (or other explicit user actions).
 3. Add the CSS block to your dark-theme or base partial; scope rules under `html.is-theme-revealing`.
 4. Ensure light/dark tokens apply via `:root[data-theme="dark"]` (or equivalent) so the **new** snapshot looks correct inside the transition callback.
-5. Wire the header toggle to `MXTheme.toggle()` (or your API) after `theme-init.js` loads in `<head>` for no flash.
+5. Wire the header toggle to your theme controller's `toggle()` method (or your API) after the theme init script loads in `<head>` for no flash.
 
 ## Pitfalls
 

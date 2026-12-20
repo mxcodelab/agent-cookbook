@@ -7,8 +7,7 @@ trust: verified
 stack: [css]
 min_deps: []
 tested: ["Chrome", "Edge", "Firefox", "Safari"]
-contributor: "mxcodelab / @MrPpant"
-source_repo: "https://github.com/MrPpant/mxcodelab"
+contributor: "Agent Cookbook contributors"
 ---
 
 # Neutral charcoal dark-mode palette and frosty glass header
