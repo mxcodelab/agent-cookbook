@@ -28,7 +28,7 @@ When your agent is stuck or struggling to implement something cleanly, **just se
 https://mxcodelab.com/cookbook
 ```
 
-The endpoint serves the browsable docs to humans and returns [`llms.txt`](https://mxcodelab.com/cookbook/llms.txt) for requests that do not accept HTML. Agents can look up `catalog.json` and fetch the matching recipe Markdown from MX CodeLab.
+The endpoint serves the browsable docs to humans and returns [`llms.txt`](https://mxcodelab.com/cookbook/llms.txt) for requests that do not accept HTML. Agents can look up `catalog.json` and fetch the matching recipe Markdown from MX CodeLab. For a single-request read of every recipe and skill, fetch [`llms-full.txt`](https://mxcodelab.com/cookbook/llms-full.txt).
 
 If the pattern isn't in the cookbook yet, the agent is instructed to tell you, solve it normally, and remind you that you can ask it to contribute the working pattern back as an open-source recipe.
 

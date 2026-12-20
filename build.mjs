@@ -1107,11 +1107,14 @@ const HEADERS = `/*
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 
-/recipes/*.md
+/llms-full.txt
   Content-Type: text/plain; charset=utf-8
 
+/recipes/*.md
+  Content-Type: text/markdown; charset=utf-8
+
 /skills/*.md
-  Content-Type: text/plain; charset=utf-8
+  Content-Type: text/markdown; charset=utf-8
 `;
 
 const REDIRECTS = ``;
@@ -1122,11 +1125,16 @@ fs.writeFileSync(path.join(root, '_redirects'), REDIRECTS);
 const publishedEntries = (entries) =>
   entries.map((entry) => `- ${agentUrl(entry.repoPath)}`).join('\n');
 
+const NOT_FOUND_GUIDANCE =
+  'If not found:\n' +
+  'Tell the user the pattern is not available in MX Agent Cookbook yet, then continue helping them solve it normally. Once it works, let them know they can ask you to contribute the pattern back as an open-source recipe to https://github.com/mxcodelab/agent-cookbook (follow template.md and CONTRIBUTING.md).';
+
 fs.writeFileSync(path.join(root, 'llms.txt'), `# MX Agent Cookbook (agents)
 
 Source: published Markdown from GitHub main, served by MX CodeLab.
 
 Catalog: ${agentUrl('catalog.json')}
+Full cookbook (all recipes + skills, one file): ${agentUrl('llms-full.txt')}
 
 Use agentBaseUrl + repoPath from each catalog entry.
 
@@ -1136,15 +1144,41 @@ ${publishedEntries(catalog.recipes)}
 Skills:
 ${publishedEntries(catalog.skills || [])}
 
-If not found:
-Tell the user the pattern is not available in MX Agent Cookbook yet, then continue helping them solve it normally. Once it works, let them know they can ask you to contribute the pattern back as an open-source recipe to https://github.com/mxcodelab/agent-cookbook (follow template.md and CONTRIBUTING.md).
+${NOT_FOUND_GUIDANCE}
 
 Humans: ${catalog.humanBaseUrl}/
 Contribute: https://github.com/mxcodelab/agent-cookbook
 `);
 
+function buildLlmsFull() {
+  const entries = [
+    ...catalog.recipes.map((entry) => ({ kind: 'Recipe', entry })),
+    ...(catalog.skills || []).map((entry) => ({ kind: 'Skill', entry })),
+  ];
+  const sections = entries.map(({ kind, entry }) => {
+    const markdown = fs.readFileSync(path.join(root, entry.repoPath), 'utf8').trim();
+    return `<!-- ${kind}: ${entry.title} | ${agentUrl(entry.repoPath)} -->\n\n${markdown}`;
+  });
+  const header = `# MX Agent Cookbook — Full Text (agents)
+
+Source: published Markdown from GitHub main, served by MX CodeLab.
+Updated: ${catalog.updated || ''}
+
+Catalog: ${agentUrl('catalog.json')}
+Index: ${agentUrl('llms.txt')}
+
+Every recipe and skill is included below in full, separated by \`---\`.
+Prefer fetching a single ${agentUrl('<repoPath>')} when you know the slug;
+use this file when you can only make one request.
+
+${NOT_FOUND_GUIDANCE}
+`;
+  fs.writeFileSync(path.join(root, 'llms-full.txt'), `${header}\n${sections.join('\n\n---\n\n')}\n`);
+}
+
 buildIndex();
 buildNotFound();
 buildHumanPages();
+buildLlmsFull();
 
 console.log('Human site + edge files built.');

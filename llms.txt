@@ -3,6 +3,7 @@
 Source: published Markdown from GitHub main, served by MX CodeLab.
 
 Catalog: https://mxcodelab.com/cookbook/catalog.json
+Full cookbook (all recipes + skills, one file): https://mxcodelab.com/cookbook/llms-full.txt
 
 Use agentBaseUrl + repoPath from each catalog entry.
 

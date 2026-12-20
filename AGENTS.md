@@ -12,6 +12,7 @@
 6. If the pattern is **not** available in the cookbook, tell the user clearly that it is not in the cookbook yet, then help them solve it normally. Once it works, remind them they can ask you to contribute it back as an open-source recipe to `mxcodelab/agent-cookbook` (using `template.md` and `CONTRIBUTING.md`).
 
 Discovery: `https://mxcodelab.com/cookbook/llms.txt`
+All recipes + skills in one file: `https://mxcodelab.com/cookbook/llms-full.txt`
 
 Humans browse rendered pages at `https://mxcodelab.com/cookbook/` (`humanBaseUrl` + `humanPath` in catalog).
 
