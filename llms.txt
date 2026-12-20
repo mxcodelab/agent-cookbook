@@ -14,6 +14,7 @@ Recipes:
 - https://mxcodelab.com/cookbook/recipes/view-transition-theme-reveal.md
 - https://mxcodelab.com/cookbook/recipes/light-media-dark-mode-dimmer.md
 - https://mxcodelab.com/cookbook/recipes/neutral-dark-mode-palette.md
+- https://mxcodelab.com/cookbook/recipes/anti-slop-color-palette-system.md
 
 Skills:
 - https://mxcodelab.com/cookbook/skills/github.md

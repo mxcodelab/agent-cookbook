@@ -8,7 +8,7 @@
     "version": { "type": "integer", "minimum": 1 },
     "agentBaseUrl": {
       "type": "string",
-      "const": "https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main"
+      "const": "https://mxcodelab.com/cookbook"
     },
     "humanBaseUrl": { "type": "string", "const": "https://mxcodelab.com/cookbook" },
     "updated": { "type": "string" },

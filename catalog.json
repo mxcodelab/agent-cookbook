@@ -2,7 +2,7 @@
   "version": 3,
   "agentBaseUrl": "https://mxcodelab.com/cookbook",
   "humanBaseUrl": "https://mxcodelab.com/cookbook",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "skills": [
     {
       "slug": "github",
@@ -76,6 +76,15 @@
       "trust": "verified",
       "repoPath": "recipes/neutral-dark-mode-palette.md",
       "humanPath": "/r/neutral-dark-mode-palette"
+    },
+    {
+      "slug": "anti-slop-color-palette-system",
+      "title": "Anti-slop color palette system with semantic tokens and paired dark mode",
+      "tags": ["colors", "design-tokens", "dark-mode", "css", "accessibility", "ui-design"],
+      "difficulty": "easy",
+      "trust": "community",
+      "repoPath": "recipes/anti-slop-color-palette-system.md",
+      "humanPath": "/r/anti-slop-color-palette-system"
     }
   ]
 }

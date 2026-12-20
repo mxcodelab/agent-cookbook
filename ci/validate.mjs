@@ -32,7 +32,7 @@ const MAINTAINERS = new Set(
     .filter(Boolean)
 );
 
-const AGENT_BASE = 'https://raw.githubusercontent.com/mxcodelab/agent-cookbook/main';
+const AGENT_BASE = 'https://mxcodelab.com/cookbook';
 const HUMAN_BASE = 'https://mxcodelab.com/cookbook';
 
 function readJson(rel) {
