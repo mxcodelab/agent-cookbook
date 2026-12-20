@@ -1,7 +1,7 @@
 ---
 slug: gh-cli-switch-account
 title: GitHub CLI switch account for git push
-tags: [github, gh-cli, git, devops, agent-workflow]
+tags: [github, gh-cli, git, devops, agent-workflow, authentication]
 difficulty: easy
 trust: verified
 stack: [shell]
@@ -15,52 +15,83 @@ source_repo: "https://github.com/MrPpant/mxcodelab"
 
 ## Agent brief
 
-- Use when **`git push`** or **`gh`** fails due to the wrong GitHub identity, not missing network access.
-- If Git **asks for a password**, stop — **do not enter one.** Switch `gh` user; auth is already on the machine.
-- Default fix: **`gh auth switch --user <login>`** → **`gh auth setup-git`** → retry push.
-- MX CodeLab lives on **`MrPpant/mxcodelab`**; Agent Cookbook on **`mxcodelab/agent-cookbook`**—active `gh` user must match the remote owner.
+- **Never trigger, wait on, or answer a Git/GitHub authentication password prompt.** If auth fails, discover the already-configured accounts and switch to the one that can push.
+- Run network commands non-interactively (`GIT_TERMINAL_PROMPT=0`, `GH_PROMPT_DISABLED=1`, `GCM_INTERACTIVE=never`) so a wrong account fails fast instead of prompting.
+- Use when **`git push` / `git fetch` / `gh`** fails with 401/403, `Authentication failed`, `Repository not found`, `could not read Username/Password`, or when the remote owner differs from the active `gh` account.
+- Default fix: **`gh auth switch --user <login>`** → **`gh auth setup-git`** → retry push once.
+- MX CodeLab lives on **`MrPpant/mxcodelab`**; Agent Cookbook on **`mxcodelab/agent-cookbook`** — active `gh` user must match the remote owner.
 - Do not patch remotes with tokens; do not change global git config without user approval.
 
 ## Copy-paste implementation
 
 ```bash
-# 1. See which account is active
-gh auth status
+# Never let Git/GitHub CLI prompt for credentials.
+export GIT_TERMINAL_PROMPT=0
+export GH_PROMPT_DISABLED=1
+export GCM_INTERACTIVE=never
 
-# 2. Switch (example: MX CodeLab)
-gh auth switch --user MrPpant
-gh auth setup-git
+# 1. List every configured account (never assume only the active one exists).
+gh auth status --json hosts
+# Older gh fallback: gh auth status
 
-# 3. Push
+# 2. Read the target repo and pick the account.
+# Prefer the login matching the remote owner; otherwise test each login:
+owner_repo="mxcodelab/agent-cookbook"   # from: git remote get-url origin
+for login in $(gh auth status 2>&1 | sed -n 's/.*Logged in to [^ ]* account \([^ ]*\).*/\1/p' | sort -u); do
+  if GH_TOKEN="$(gh auth token --hostname github.com --user "$login")" \
+      gh api "repos/$owner_repo" --jq '.permissions.push' 2>/dev/null | grep -q '^true$'; then
+    gh auth switch --hostname github.com --user "$login"
+    gh auth setup-git --hostname github.com
+    break
+  fi
+done
+
+# 3. Retry once (no prompts possible).
+git push origin main
+```
+
+Manual single-account switch (MX CodeLab example):
+
+```bash
+gh auth switch --hostname github.com --user MrPpant
+gh auth setup-git --hostname github.com
 git push origin main
 ```
 
 For **mxcodelab** repos:
 
 ```bash
-gh auth switch --user mxcodelab
-gh auth setup-git
+gh auth switch --hostname github.com --user mxcodelab
+gh auth setup-git --hostname github.com
 git push origin main
 ```
 
+Windows PowerShell sets the same variables with `$env:NAME='value'`; for the per-account token test use `$env:GH_TOKEN = (gh auth token --hostname github.com --user $login)`.
+
 ## Integration steps
 
-1. Read `git remote -v` and note the `github.com/<owner>/` segment.
-2. Match `<owner>` to the logged-in GitHub user (`MrPpant` vs `mxcodelab`).
-3. If multiple accounts are listed under `gh auth status`, switch with `--user`; do not re-login unless no token exists.
-4. After a successful push, leave the active account as-is unless the next task targets a different owner.
+1. Set `GIT_TERMINAL_PROMPT=0`, `GH_PROMPT_DISABLED=1`, and `GCM_INTERACTIVE=never` before network Git/`gh` commands.
+2. Read `git remote -v` and note the `github.com/<owner>/<repo>` slug.
+3. Run `gh auth status --json hosts` (or `gh auth status`) and collect every configured login.
+4. Pick the login matching `<owner>`; if none matches or it lacks access, test each login with `GH_TOKEN="$(gh auth token --user "$login")" gh api repos/<owner>/<repo> --jq '.permissions.push'` and choose the first `true`.
+5. Switch with `gh auth switch --hostname github.com --user <login>`, run `gh auth setup-git --hostname github.com`, and retry the command once.
+6. If no stored account can push, stop and report the configured accounts and missing access. Do not retry or run `gh auth login` unless the user asks to add an account; when asked, use the browser/device flow (`--web`), never a password prompt.
+7. Leave the successful account active and report which one was used.
 
 ## Pitfalls
 
-- **Wrong flag:** Use `gh auth switch --user MrPpant` (not only `-u` in docs that omit `--user`).
-- **Embedded username in remote:** `https://MrPpant@github.com/...` forces that identity; switching `gh` + `setup-git` is still the right fix—avoid manual password prompts.
-- **Repository not found:** Often means the active account lacks access; switching fixes it if the repo exists under another logged-in user.
-- **Agent sandboxes:** Non-interactive environments cannot complete `git push` without `gh` credential helper; `setup-git` wires `!gh auth git-credential`.
-- **Pushing to main:** Some environments require explicit user approval to push protected branches—retry with approval, do not force-push.
+- **Answering a prompt:** Typing a password or PAT into a Git/`gh` prompt is never the fix here — cancel/avoid it and switch accounts instead.
+- **Interactive hangs:** Without `GIT_TERMINAL_PROMPT=0`, `GH_PROMPT_DISABLED=1`, and `GCM_INTERACTIVE=never`, Git/GCM can open a credential dialog or hang waiting for input.
+- **Only checking the active account:** `gh auth status` lists all accounts; test them before concluding access is missing.
+- **Wrong flag/order:** Use `gh auth switch --user <login>` (or `-u`); run `gh auth setup-git` so Git's credential helper follows `gh`.
+- **Embedded username in remote:** `https://MrPpant@github.com/...` forces that identity; switching `gh` + `setup-git` is still the right fix.
+- **Repository not found:** Often means the active account lacks access; switching can fix it if the repo exists under another configured account.
+- **Agent sandboxes:** Non-interactive environments cannot complete a push without the `gh` credential helper; `setup-git` wires `!gh auth git-credential`.
+- **Pushing to main:** Some environments require explicit user approval to push protected branches — retry with approval, do not force-push.
 
 ## Verification
 
 1. `gh auth status` shows the intended user with **Active account: true**.
-2. `git push origin <branch>` exits 0 without password prompts.
-3. `git status` reports branch up to date with `origin/<branch>`.
-4. Wrong-account test: switch to the other user and confirm push to the other org’s repo still works.
+2. The push/gh command exits 0 without any password or credential prompt.
+3. `git status` reports the branch up to date with `origin/<branch>`.
+4. Wrong-account test: with a different account active, the discovery step finds and switches to the account with push access (e.g. `mxcodelab` for `mxcodelab/agent-cookbook`, `MrPpant` for `MrPpant/mxcodelab`) without prompting.

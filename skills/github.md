@@ -1,45 +1,91 @@
 ---
 name: github-cli-multi-account
 description: >-
-  Switch GitHub CLI active user before git push or gh when the repo remote
-  uses a different account (e.g. MrPpant vs mxcodelab). Use when push fails or Git
-  asks for a password — do not enter a password; switch gh user instead.
+  Never trigger, wait on, or answer a GitHub authentication password prompt.
+  Before git push/fetch/pull or gh commands, discover already-configured
+  accounts with gh auth status, switch to the account that owns or can push to
+  the target repo (gh auth switch --user <login>), run gh auth setup-git, and
+  retry non-interactively. Use on 401/403, "could not read Username/Password",
+  "Repository not found", or when the remote owner differs from the active
+  gh account (e.g. MrPpant vs mxcodelab).
 ---
 
-# GitHub CLI — switch active account
+# GitHub CLI — switch active account (never enter a password)
 
-Play maintains multiple GitHub accounts on one machine (`mxcodelab`, `MrPpant`, others). **`gh` uses only one active account at a time.** Git respects that via `gh auth setup-git`.
+**Hard rule: never trigger, wait on, or answer an authentication password prompt.** Do not type a password or token into a prompt, and do not fall back to `gh auth login` when an auth prompt appears. The credentials are already stored on the machine — find the right account and switch to it.
 
 ## When to apply
 
-- **Git asks for a password** — wrong active account. **Do not type a password.** Run `gh auth switch` (below).
-- `git push` → `could not read Password` or `/dev/tty` credential errors — same fix: switch, not login
-- Remote URL embeds a user, e.g. `https://MrPpant@github.com/MrPpant/mxcodelab.git`
-- `gh repo view` works for `mxcodelab/*` but push to `MrPpant/*` fails (or reverse)
+- Any `git push` / `git pull` / `git fetch` or `gh` command that may fail auth:
+  - 401/403, `Authentication failed`, `Repository not found`
+  - `could not read Username` / `could not read Password` / `/dev/tty` errors
+  - Git or GitHub CLI asks for a password, token, or username
+  - Remote URL embeds a user, e.g. `https://MrPpant@github.com/MrPpant/mxcodelab.git`
+  - `gh repo view` works for `mxcodelab/*` but push to `MrPpant/*` fails (or reverse)
+- Proactively before pushing when the remote owner differs from the active `gh` account.
 
-## Switch account (canonical)
+## Agent workflow (do this automatically)
+
+Make every Git/`gh` network command non-interactive so it fails fast instead of prompting:
 
 ```bash
-gh auth switch --user MrPpant
-gh auth setup-git
+export GIT_TERMINAL_PROMPT=0
+export GH_PROMPT_DISABLED=1
+export GCM_INTERACTIVE=never
 ```
 
-Then push:
+On Windows PowerShell:
+
+```powershell
+$env:GIT_TERMINAL_PROMPT='0'; $env:GH_PROMPT_DISABLED='1'; $env:GCM_INTERACTIVE='never'
+```
+
+### 1. Discover every configured account
+
+Do not assume only the active account exists.
 
 ```bash
+gh auth status --json hosts
+# Fallback for older gh: gh auth status
+```
+
+Each entry under `hosts["github.com"]` has `login`, `active`, and `state`. From the text output, read every `Logged in to github.com account <login>` line; the active one has `Active account: true`.
+
+### 2. Read the target repo
+
+```bash
+git remote get-url origin     # or: git remote -v
+```
+
+Parse `<owner>/<repo>` from `https://github.com/<owner>/<repo>.git` or `git@github.com:<owner>/<repo>.git`.
+
+### 3. Pick the account that can push
+
+1. If a configured login equals `<owner>` (e.g. remote `mxcodelab/...` → `mxcodelab`), prefer it.
+2. Otherwise — or if it lacks push access — test each configured account **without leaving it active**:
+
+```bash
+GH_TOKEN="$(gh auth token --hostname github.com --user "<login>")" \
+  gh api "repos/<owner>/<repo>" --jq '.permissions.push'
+```
+
+The first account printing `true` is the one to use. Accounts with no access return `false` or a 404.
+
+3. If no stored account has push access, stop. Do **not** retry the push or trigger a credential prompt. Report which accounts are configured and what access is missing. Only run `gh auth login --web` if the user explicitly asks to add an account — never a password prompt.
+
+### 4. Switch and retry once
+
+```bash
+gh auth switch --hostname github.com --user <login>
+gh auth setup-git --hostname github.com
 git push origin main
 ```
 
-Use `mxcodelab` instead of `MrPpant` when the target repo is under the **mxcodelab** org (e.g. `mxcodelab/agent-cookbook`).
+`gh auth setup-git` points Git's credential helper at `gh`, so Git uses the active account. On success, leave that account active and report which account was switched.
 
-## Check state
-
-```bash
-gh auth status
-git remote -v
-```
-
-Active account shows `Active account: true`.
+If the retry fails, inspect the error before switching again:
+- Non-auth error (non-fast-forward, protected branch, hook, network) → stop; don't switch accounts blindly.
+- Auth error after every configured account was tried → report it; don't prompt.
 
 ## Repo map (common)
 
@@ -50,13 +96,15 @@ Active account shows `Active account: true`.
 
 ## Rules for agents
 
-- Do **not** embed PATs in remote URLs or commit messages.
-- Do **not** run `git config --global` credential overrides unless the user asks.
-- Prefer `gh auth switch --user <login>` over `gh auth login` when accounts already exist.
-- After switching, run `gh auth setup-git` once per session if push still fails.
+- Never type or request a GitHub password/PAT in a prompt; never answer an auth prompt with a password.
+- Always set `GIT_TERMINAL_PROMPT=0`, `GH_PROMPT_DISABLED=1`, and `GCM_INTERACTIVE=never` before network Git/`gh` commands so missing credentials fail fast.
+- Discover accounts with `gh auth status` first — there may be several stored accounts.
+- Prefer `gh auth switch --user <login>` over `gh auth login`; only one account is active at a time.
+- Do not embed PATs in remote URLs or commit messages; do not change global `git config` credential overrides unless the user asks.
+- If a credential popup/dialog appears anyway, cancel it — never enter credentials into it.
 
 ## Full recipe (catalog)
 
 For pitfalls and verification, fetch:
 
-`https://mxcodelab.com/cookbook/raw/recipes/gh-cli-switch-account.md`
+`https://mxcodelab.com/cookbook/recipes/gh-cli-switch-account.md`
