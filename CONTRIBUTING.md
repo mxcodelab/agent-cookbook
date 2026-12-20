@@ -14,20 +14,44 @@ Thanks for contributing! Every recipe here is designed to be copy-pasted cleanly
    - `## Integration steps`
    - `## Pitfalls`
    - `## Verification`
-4. **Register the recipe** in [catalog.json](catalog.json) and [llms.txt](llms.txt):
+   - `## Key` (required whenever the recipe uses placeholders)
+4. **Document every placeholder in `## Key`:**
+   - Use lowercase angle-bracket placeholders such as `<owner>`, `<repo>`, `<login>`, or `<file-path>`; never put personal accounts, handles, or project-specific values in shared recipes.
+   - Add or update a row in `## Key` explaining what each placeholder represents, and keep it in sync whenever you add, rename, or remove one.
+   - If the recipe uses no placeholders, omit `## Key` or remove the template example.
+5. **Register the recipe** in [catalog.json](catalog.json) and [llms.txt](llms.txt):
    - `repoPath`: `recipes/<your-slug>.md`
    - `humanPath`: `/r/<your-slug>`
-5. **Build & validate locally:**
+6. **Build & validate locally:**
    ```bash
    npm ci
    npm run build
    node ci/validate.mjs
    ```
-6. **Open a Pull Request** against `main` with a short summary of what you tested.
+   Validation fails if any placeholder in a recipe or skill is missing from its `## Key` table.
+7. **Open a Pull Request** against `main` with a short summary of what you tested.
 
 ## Adding or Updating a Skill
 
 - Place skills under `skills/<name>.md` and register them in [catalog.json](catalog.json) (`humanPath`: `/s/<name>`) and [llms.txt](llms.txt).
+- If the skill uses placeholders, add or update its `## Key` section so every placeholder is explained; validation enforces this for skills too.
+
+## Placeholders and `## Key`
+
+Every shared recipe and skill should read like a reusable map: any placeholder must be defined in a `## Key` table in that same file.
+
+- Use lowercase angle brackets: `<owner>`, `<repo>`, `<owner>/<repo>`, `<login>`, `<user>`, `<branch>`, `<file-path>`.
+- Explain each placeholder in the file's `## Key` table: what it stands for and where the reader gets the real value.
+- Do not use personal accounts, handles, repository names, or project-specific identifiers as placeholders.
+- Whenever you add, rename, or remove a placeholder, update `## Key` in the same change. `node ci/validate.mjs` checks this for every recipe and skill and fails CI when a placeholder is not documented.
+
+## Contributor attestation
+
+By opening a pull request, you attest that:
+
+- Every placeholder you added or changed is generic and explained in the affected recipe or skill's `## Key` section.
+- You kept `## Key` updated for any placeholder you renamed or removed.
+- You ran `npm run build` and `node ci/validate.mjs` locally.
 
 ## Guidelines
 

@@ -99,3 +99,14 @@ If the retry fails, inspect the error before switching again:
 ## Full recipe
 
 See the companion `gh-cli-switch-account` recipe in the cookbook for pitfalls and verification.
+
+## Key
+
+| Placeholder | Meaning |
+| --- | --- |
+| `<login>` | A GitHub account username already configured in the GitHub CLI (listed by `gh auth status`). |
+| `<owner>` | The GitHub user or organization that owns the target repository. |
+| `<repo>` | The target repository name. |
+| `<owner>/<repo>` | The repository slug parsed from the remote URL. |
+| `<user>` | An account username embedded in a remote URL; use the matching `<login>`. |
+| `<branch>` | The target branch being pushed or pulled. |

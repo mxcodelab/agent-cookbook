@@ -38,3 +38,11 @@ source_repo: ""
 
 1. …
 2. …
+
+## Key
+
+Map every placeholder used in this recipe to what it means. Write placeholders in lowercase angle brackets (for example `<owner>`, `<repo>`, `<login>`), add one `## Key` table row per placeholder, and delete this section if no placeholders are used.
+
+| Placeholder | Meaning |
+| --- | --- |
+| `<placeholder>` | What it represents and where the reader gets the real value. |

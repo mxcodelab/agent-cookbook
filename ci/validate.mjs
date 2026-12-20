@@ -25,6 +25,26 @@ const SECRET_PATTERNS = [
   /sk_live_[0-9a-zA-Z]{16,}/
 ];
 
+// Lowercase angle-bracket tokens that are real HTML/SVG tags, not placeholders.
+const HTML_TAGS = new Set([
+  'a', 'abbr', 'address', 'area', 'article', 'aside', 'audio', 'b', 'base',
+  'bdi', 'bdo', 'blockquote', 'body', 'br', 'button', 'canvas', 'caption',
+  'cite', 'code', 'col', 'colgroup', 'data', 'datalist', 'dd', 'del',
+  'details', 'dfn', 'dialog', 'div', 'dl', 'dt', 'em', 'embed', 'fieldset',
+  'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5',
+  'h6', 'head', 'header', 'hgroup', 'hr', 'html', 'i', 'iframe', 'img',
+  'input', 'ins', 'kbd', 'label', 'legend', 'li', 'link', 'main', 'map',
+  'mark', 'menu', 'meta', 'meter', 'nav', 'noscript', 'object', 'ol',
+  'optgroup', 'option', 'output', 'p', 'picture', 'pre', 'progress', 'q',
+  'rp', 'rt', 'ruby', 's', 'samp', 'script', 'search', 'section', 'select',
+  'slot', 'small', 'source', 'span', 'strong', 'style', 'sub', 'summary',
+  'sup', 'table', 'tbody', 'td', 'template', 'textarea', 'tfoot', 'th',
+  'thead', 'time', 'title', 'tr', 'track', 'u', 'ul', 'var', 'video', 'wbr',
+  'svg', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'g',
+  'defs', 'use', 'symbol', 'clippath', 'mask', 'lineargradient',
+  'radialgradient', 'stop', 'text', 'tspan'
+]);
+
 const MAINTAINERS = new Set(
   (process.env.COOKBOOK_MAINTAINERS || 'MrPpant,mxcodelab')
     .split(',')
@@ -76,6 +96,37 @@ function assertNoSecrets(text, label) {
     if (pattern.test(text)) {
       throw new Error(`Possible secret detected in ${label}`);
     }
+  }
+}
+
+function extractKeySection(content) {
+  const match = content.match(/^## Key\s*$/m);
+  if (!match) return null;
+  const after = content.slice(match.index + match[0].length);
+  const nextHeading = after.search(/^## /m);
+  return nextHeading === -1 ? after : after.slice(0, nextHeading);
+}
+
+function assertPlaceholdersDocumented(content, label) {
+  const placeholders = new Set();
+  for (const match of content.matchAll(/<([a-z][a-z0-9-]*)>/g)) {
+    if (!HTML_TAGS.has(match[1])) {
+      placeholders.add(`<${match[1]}>`);
+    }
+  }
+  if (placeholders.size === 0) return;
+
+  const keySection = extractKeySection(content);
+  const keyRows = (keySection || '')
+    .split(/\r?\n/)
+    .filter((line) => line.trim().startsWith('|'));
+  const missing = [...placeholders].filter(
+    (placeholder) => !keyRows.some((row) => row.includes(placeholder))
+  );
+  if (missing.length > 0) {
+    throw new Error(
+      `${label}: placeholder(s) ${missing.join(', ')} must be documented in a "## Key" table`
+    );
   }
 }
 
@@ -189,6 +240,20 @@ function validateRecipeBodies(recipesOnDisk) {
     if (!isMaintainer && parsed.data.trust === 'verified') {
       throw new Error(`${slug}: only maintainers may set trust: verified`);
     }
+
+    assertPlaceholdersDocumented(raw, slug);
+  }
+}
+
+function validateSkillBodies(skillsOnDisk) {
+  for (const { slug, file } of skillsOnDisk) {
+    const raw = fs.readFileSync(file, 'utf8');
+    assertNoSecrets(raw, slug);
+
+    const parsed = parseFrontmatter(raw);
+    if (parsed.error) throw new Error(`${slug}: ${parsed.error}`);
+
+    assertPlaceholdersDocumented(raw, slug);
   }
 }
 
@@ -207,5 +272,6 @@ for (const { slug, file } of recipesOnDisk) {
 validateSchemas(catalog, frontmatterList);
 syncCatalogWithDisk(catalog, recipesOnDisk, skillsOnDisk);
 validateRecipeBodies(recipesOnDisk);
+validateSkillBodies(skillsOnDisk);
 
 console.log(`OK: ${recipesOnDisk.length} recipe(s), catalog v${catalog.version}`);

@@ -94,3 +94,20 @@ Windows PowerShell sets the same variables with `$env:NAME='value'`; for the per
 2. The push/gh command exits 0 without any password or credential prompt.
 3. `git status` reports the branch up to date with `origin/<branch>`.
 4. Wrong-account test: with a different account active, the discovery step finds and switches to the account with push access without prompting.
+
+## Key
+
+| Token | Meaning |
+| --- | --- |
+| `<login>` | A GitHub account username already configured in the GitHub CLI (listed by `gh auth status`). |
+| `<owner>` | The GitHub user or organization that owns the target repository. |
+| `<repo>` | The target repository name. |
+| `<owner>/<repo>` | The repository slug parsed from `git remote get-url origin`. |
+| `<user>` | An account username embedded in a remote URL; use the matching `<login>`. |
+| `<branch>` | The target branch being pushed or pulled. |
+| `$url` | The origin remote URL read by `git remote get-url origin`. |
+| `$owner_repo` | The parsed `<owner>/<repo>` repository slug. |
+| `$owner` | The `<owner>` segment parsed from `$owner_repo`. |
+| `$logins` | Newline-separated list of every login reported by `gh auth status`. |
+| `$login` | Loop variable holding one configured account login. |
+| `$chosen` | The configured account selected because it has push access. |
