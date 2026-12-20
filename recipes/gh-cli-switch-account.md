@@ -34,19 +34,26 @@ export GCM_INTERACTIVE=never
 gh auth status --json hosts
 # Older gh fallback: gh auth status
 
-# 2. Read the target repo and pick the account.
-# Prefer the login matching the remote owner; otherwise test each login:
+# 2. Read the target repo.
 owner_repo="mxcodelab/agent-cookbook"   # from: git remote get-url origin
-for login in $(gh auth status 2>&1 | sed -n 's/.*Logged in to [^ ]* account \([^ ]*\).*/\1/p' | sort -u); do
-  if GH_TOKEN="$(gh auth token --hostname github.com --user "$login")" \
-      gh api "repos/$owner_repo" --jq '.permissions.push' 2>/dev/null | grep -q '^true$'; then
-    gh auth switch --hostname github.com --user "$login"
-    gh auth setup-git --hostname github.com
+owner="${owner_repo%%/*}"
+
+# 3. Collect every configured login, then try the one matching the owner first.
+logins=$(gh auth status 2>&1 | sed -n 's/.*Logged in to [^ ]* account \([^ ]*\).*/\1/p' | sort -u)
+chosen=""
+for login in "$owner" $(printf '%s\n' "$logins" | grep -vx "$owner" || true); do
+  if printf '%s\n' "$logins" | grep -qx "$login" && \
+     GH_TOKEN="$(gh auth token --hostname github.com --user "$login")" \
+       gh api "repos/$owner_repo" --jq '.permissions.push' 2>/dev/null | grep -q '^true$'; then
+    chosen="$login"
     break
   fi
 done
+test -n "$chosen" || { echo "No configured account can push to $owner_repo"; exit 1; }
 
-# 3. Retry once (no prompts possible).
+# 4. Switch, wire Git's credential helper, and retry once (no prompts possible).
+gh auth switch --hostname github.com --user "$chosen"
+gh auth setup-git --hostname github.com
 git push origin main
 ```
 
