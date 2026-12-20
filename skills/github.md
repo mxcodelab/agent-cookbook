@@ -104,9 +104,9 @@ See the companion `gh-cli-switch-account` recipe in the cookbook for pitfalls an
 
 | Placeholder | Meaning |
 | --- | --- |
-| `<login>` | A GitHub account username already configured in the GitHub CLI (listed by `gh auth status`). |
-| `<owner>` | The GitHub user or organization that owns the target repository. |
-| `<repo>` | The target repository name. |
-| `<owner>/<repo>` | The repository slug parsed from the remote URL. |
-| `<user>` | An account username embedded in a remote URL; use the matching `<login>`. |
-| `<branch>` | The target branch being pushed or pulled. |
+| `<login>` | Configured GitHub account username. |
+| `<owner>` | Repository owner (user or org). |
+| `<repo>` | Repository name. |
+| `<owner>/<repo>` | Repository slug from remote URL. |
+| `<user>` | Username embedded in remote URL. |
+| `<branch>` | Branch being pushed or pulled. |

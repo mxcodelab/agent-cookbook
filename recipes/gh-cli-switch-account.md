@@ -99,15 +99,15 @@ Windows PowerShell sets the same variables with `$env:NAME='value'`; for the per
 
 | Token | Meaning |
 | --- | --- |
-| `<login>` | A GitHub account username already configured in the GitHub CLI (listed by `gh auth status`). |
-| `<owner>` | The GitHub user or organization that owns the target repository. |
-| `<repo>` | The target repository name. |
-| `<owner>/<repo>` | The repository slug parsed from `git remote get-url origin`. |
-| `<user>` | An account username embedded in a remote URL; use the matching `<login>`. |
-| `<branch>` | The target branch being pushed or pulled. |
-| `$url` | The origin remote URL read by `git remote get-url origin`. |
-| `$owner_repo` | The parsed `<owner>/<repo>` repository slug. |
-| `$owner` | The `<owner>` segment parsed from `$owner_repo`. |
-| `$logins` | Newline-separated list of every login reported by `gh auth status`. |
-| `$login` | Loop variable holding one configured account login. |
-| `$chosen` | The configured account selected because it has push access. |
+| `<login>` | Configured GitHub account username. |
+| `<owner>` | Repository owner (user or org). |
+| `<repo>` | Repository name. |
+| `<owner>/<repo>` | Repository slug from remote URL. |
+| `<user>` | Username embedded in remote URL. |
+| `<branch>` | Branch being pushed or pulled. |
+| `$url` | Origin remote URL. |
+| `$owner_repo` | Parsed `<owner>/<repo>` slug. |
+| `$owner` | Parsed `<owner>` segment. |
+| `$logins` | Configured `gh` account logins. |
+| `$login` | Current account login in loop. |
+| `$chosen` | Account selected for push. |

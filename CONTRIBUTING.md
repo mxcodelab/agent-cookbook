@@ -28,7 +28,7 @@ Thanks for contributing! Every recipe here is designed to be copy-pasted cleanly
    npm run build
    node ci/validate.mjs
    ```
-   Validation fails if any placeholder in a recipe or skill is missing from its `## Key` table.
+   Validation fails on undocumented placeholders, non-table/wordy Key entries, or overlong Agent brief bullets.
 7. **Open a Pull Request** against `main` with a short summary of what you tested.
 
 ## Adding or Updating a Skill
@@ -45,12 +45,23 @@ Every shared recipe and skill should read like a reusable map: any placeholder m
 - Do not use personal accounts, handles, repository names, or project-specific identifiers as placeholders.
 - Whenever you add, rename, or remove a placeholder, update `## Key` in the same change. `node ci/validate.mjs` checks this for every recipe and skill and fails CI when a placeholder is not documented.
 
+## Agent-first conciseness
+
+Recipes and skills are read by agents, so tokens are a budget:
+
+- Code first; short imperative bullets; no filler or repeated explanations.
+- `## Agent brief`: max 10 bullets, max 35 words per bullet.
+- `## Key`: table only (no prose), max 12 words per definition.
+- Human pages render the same source; don't pad it to look fuller.
+- `node ci/validate.mjs` enforces these limits.
+
 ## Contributor attestation
 
 By opening a pull request, you attest that:
 
-- Every placeholder you added or changed is generic and explained in the affected recipe or skill's `## Key` section.
-- You kept `## Key` updated for any placeholder you renamed or removed.
+- Every placeholder you added or changed is generic and explained in the affected recipe or skill's `## Key` table.
+- You kept `## Key` updated for renamed or removed placeholders.
+- You kept Agent briefs and Key definitions within the conciseness limits.
 - You ran `npm run build` and `node ci/validate.mjs` locally.
 
 ## Guidelines

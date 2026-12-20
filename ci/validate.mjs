@@ -45,6 +45,10 @@ const HTML_TAGS = new Set([
   'radialgradient', 'stop', 'text', 'tspan'
 ]);
 
+const MAX_KEY_MEANING_WORDS = 12;
+const MAX_BRIEF_BULLETS = 10;
+const MAX_BRIEF_BULLET_WORDS = 35;
+
 const MAINTAINERS = new Set(
   (process.env.COOKBOOK_MAINTAINERS || 'MrPpant,mxcodelab')
     .split(',')
@@ -107,6 +111,48 @@ function extractKeySection(content) {
   return nextHeading === -1 ? after : after.slice(0, nextHeading);
 }
 
+function parseKeyTable(content, label) {
+  const keySection = extractKeySection(content);
+  if (!keySection) return [];
+
+  const tableLines = keySection
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  for (const line of tableLines) {
+    if (!line.startsWith('|') || !line.endsWith('|')) {
+      throw new Error(`${label}: "## Key" must contain only a Markdown table`);
+    }
+  }
+  if (tableLines.length < 2) {
+    throw new Error(`${label}: "## Key" must contain a Markdown table`);
+  }
+
+  const separator = tableLines[1]
+    .split('|')
+    .slice(1, -1)
+    .map((cell) => cell.trim());
+  if (separator.length < 2 || !separator.every((cell) => /^:?-{3,}:?$/.test(cell))) {
+    throw new Error(`${label}: "## Key" table needs a header and separator row`);
+  }
+
+  return tableLines.slice(2).map((line) => {
+    const cells = line.split('|').slice(1, -1).map((cell) => cell.trim());
+    if (cells.length < 2) {
+      throw new Error(`${label}: "## Key" rows need a token and meaning`);
+    }
+    const [token, ...meaningParts] = cells;
+    const meaning = meaningParts.join(' | ');
+    const wordCount = (meaning.match(/\S+/g) || []).length;
+    if (wordCount > MAX_KEY_MEANING_WORDS) {
+      throw new Error(
+        `${label}: "## Key" definition for ${token} exceeds ${MAX_KEY_MEANING_WORDS} words`
+      );
+    }
+    return token;
+  });
+}
+
 function assertPlaceholdersDocumented(content, label) {
   const placeholders = new Set();
   for (const match of content.matchAll(/<([a-z][a-z0-9-]*)>/g)) {
@@ -114,19 +160,41 @@ function assertPlaceholdersDocumented(content, label) {
       placeholders.add(`<${match[1]}>`);
     }
   }
+
+  const keyTokens = parseKeyTable(content, label);
   if (placeholders.size === 0) return;
 
-  const keySection = extractKeySection(content);
-  const keyRows = (keySection || '')
-    .split(/\r?\n/)
-    .filter((line) => line.trim().startsWith('|'));
   const missing = [...placeholders].filter(
-    (placeholder) => !keyRows.some((row) => row.includes(placeholder))
+    (placeholder) => !keyTokens.some((token) => token.includes(placeholder))
   );
   if (missing.length > 0) {
     throw new Error(
-      `${label}: placeholder(s) ${missing.join(', ')} must be documented in a "## Key" table`
+      `${label}: placeholder(s) ${missing.join(', ')} must be documented in the "## Key" table`
     );
+  }
+}
+
+function assertBriefConcise(body, label) {
+  const match = body.match(/^## Agent brief\s*$/m);
+  if (!match) return;
+  const after = body.slice(match.index + match[0].length);
+  const nextHeading = after.search(/^## /m);
+  const section = nextHeading === -1 ? after : after.slice(0, nextHeading);
+  const bullets = section.split(/\r?\n/).filter((line) => /^\s*-\s+/.test(line));
+
+  if (bullets.length > MAX_BRIEF_BULLETS) {
+    throw new Error(
+      `${label}: "## Agent brief" has ${bullets.length} bullets; max ${MAX_BRIEF_BULLETS}`
+    );
+  }
+  for (const bullet of bullets) {
+    const text = bullet.replace(/^\s*-\s+/, '');
+    const wordCount = (text.match(/\S+/g) || []).length;
+    if (wordCount > MAX_BRIEF_BULLET_WORDS) {
+      throw new Error(
+        `${label}: "## Agent brief" bullet has ${wordCount} words; max ${MAX_BRIEF_BULLET_WORDS}`
+      );
+    }
   }
 }
 
@@ -241,6 +309,7 @@ function validateRecipeBodies(recipesOnDisk) {
       throw new Error(`${slug}: only maintainers may set trust: verified`);
     }
 
+    assertBriefConcise(parsed.body, slug);
     assertPlaceholdersDocumented(raw, slug);
   }
 }
