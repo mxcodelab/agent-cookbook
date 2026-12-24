@@ -16,6 +16,7 @@ Recipes:
 - https://mxcodelab.com/cookbook/recipes/light-media-dark-mode-dimmer.md
 - https://mxcodelab.com/cookbook/recipes/neutral-dark-mode-palette.md
 - https://mxcodelab.com/cookbook/recipes/anti-slop-color-palette-system.md
+- https://mxcodelab.com/cookbook/recipes/capacitor-github-android-apk.md
 
 Skills:
 - https://mxcodelab.com/cookbook/skills/github.md
