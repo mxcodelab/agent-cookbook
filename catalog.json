@@ -2,7 +2,7 @@
   "version": 3,
   "agentBaseUrl": "https://mxcodelab.com/cookbook",
   "humanBaseUrl": "https://mxcodelab.com/cookbook",
-  "updated": "2026-12-20",
+  "updated": "2026-12-24",
   "skills": [
     {
       "slug": "github",
@@ -85,6 +85,15 @@
       "trust": "community",
       "repoPath": "recipes/anti-slop-color-palette-system.md",
       "humanPath": "/r/anti-slop-color-palette-system"
+    },
+    {
+      "slug": "capacitor-github-android-apk",
+      "title": "Capacitor GitHub Actions debug APK build",
+      "tags": ["capacitor", "android", "github-actions", "apk", "ci", "game"],
+      "difficulty": "easy",
+      "trust": "community",
+      "repoPath": "recipes/capacitor-github-android-apk.md",
+      "humanPath": "/r/capacitor-github-android-apk"
     }
   ]
 }
